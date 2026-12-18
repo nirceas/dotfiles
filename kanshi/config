@@ -1,0 +1,4 @@
+profile {
+    output HDMI-A-1 enable mode 2560x1440@59.951Hz position 0,0 scale 1.25
+    output eDP-1 enable mode 1920x1200@60.002Hz position 2048,0 scale 1.25
+}

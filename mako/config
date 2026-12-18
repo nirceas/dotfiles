@@ -1,0 +1,61 @@
+# ───────────── Внешний вид (Kanagawa Wave) ─────────────
+font=JetBrainsMono Nerd Font 11
+background-color=#1F1F28
+text-color=#DCD7BA
+border-color=#54546D
+progress-color=over #2D4F67
+
+border-size=2
+border-radius=6
+padding=10
+margin=10
+width=360
+height=140
+icons=1
+max-icon-size=40
+
+# ───────────── Расположение ─────────────
+layer=overlay
+anchor=top-right
+# output=HDMI-A-1        # показывать только на внешнем мониторе
+max-visible=4
+sort=-time
+
+# ───────────── Поведение ─────────────
+default-timeout=5000
+ignore-timeout=0
+markup=1
+actions=1
+history=1
+max-history=20
+group-by=app-name
+
+# ───────────── Формат ─────────────
+format=<b>%s</b>\n%b
+text-alignment=left
+
+# ───────────── Срочность ─────────────
+[urgency=low]
+border-color=#363646
+text-color=#727169
+default-timeout=3000
+
+[urgency=normal]
+border-color=#54546D
+
+[urgency=high]
+border-color=#E82424
+text-color=#E6C384
+default-timeout=0
+
+# ───────────── Режим «Не беспокоить» ─────────────
+[mode=do-not-disturb]
+invisible=1
+
+# ───────────── Правила для приложений (пример) ─────────────
+# [app-name=Spotify]
+# default-timeout=2000
+#
+# [summary~="Volume.*"]
+# group-by=summary
+# default-timeout=1500

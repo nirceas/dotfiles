@@ -1,0 +1,31 @@
+#themerc-override. Content in this file overrides or adds settings to all themes.
+
+# Shadows (needs activation in rc.xml)
+window.active.shadow.size: 70
+window.inactive.shadow.size: 60
+window.active.shadow.color: #00000080
+window.inactive.shadow.color: #00000080
+
+# Overlay color when window touches screen borders
+snapping.overlay.edge.bg.color: #9ba3a150
+
+border.width: 2
+
+window.active.border.color: #7E9CD8
+window.inactive.border.color: #363646
+window.active.title.bg.color: #2A2A37
+window.inactive.title.bg.color: #1F1F28
+window.active.label.text.color: #DCD7BA
+window.inactive.label.text.color: #727169
+window.active.button.unpressed.image.color: #DCD7BA
+window.inactive.button.unpressed.image.color: #727169
+
+menu.items.bg.color: #1F1F28
+menu.items.text.color: #DCD7BA
+menu.items.active.bg.color: #2D4F67
+menu.items.active.text.color: #DCD7BA
+menu.separator.color: #54546D
+
+osd.bg.color: #1F1F28
+osd.border.color: #54546D
+osd.label.text.color: #DCD7BA

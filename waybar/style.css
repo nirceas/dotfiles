@@ -1,0 +1,97 @@
+/* ───────────── Kanagawa Wave ───────────── */
+@define-color bg         #1F1F28;  /* sumiInk3 */
+@define-color bg-alt     #2A2A37;  /* sumiInk4 */
+@define-color bg-hl      #363646;  /* sumiInk5 */
+@define-color border     #54546D;  /* sumiInk6 */
+
+@define-color fg         #DCD7BA;  /* fujiWhite */
+@define-color fg-dim     #727169;  /* fujiGray */
+
+@define-color blue       #7E9CD8;  /* crystalBlue */
+@define-color yellow     #E6C384;  /* carpYellow */
+@define-color orange     #FFA066;  /* surimiOrange */
+@define-color red        #E46876;  /* waveRed */
+@define-color crit       #E82424;  /* samuraiRed */
+
+/* ───────────── База ───────────── */
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 14px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border-bottom: 1px solid @bg-hl;
+}
+
+tooltip {
+    background: @bg-alt;
+    border: 1px solid @border;
+}
+tooltip label { color: @fg; }
+
+/* ───────────── Воркспейсы ───────────── */
+#workspaces button {
+    padding: 0 10px;
+    color: @fg-dim;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+}
+#workspaces button:hover {
+    background: @bg-alt;
+    color: @fg;
+}
+#workspaces button.active {
+    color: @blue;
+    background: @bg-alt;
+    border-bottom: 2px solid @blue;
+}
+#workspaces button.urgent {
+    color: @bg;
+    background: @red;
+}
+
+/* ───────────── Общий вид модулей ───────────── */
+#clock,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+    padding: 0 12px;
+    color: @fg;
+}
+
+
+/* ───────────── Состояния ───────────── */
+#cpu.warning,
+#memory.warning,
+#battery.warning,
+#temperature.critical { color: @orange; }
+
+#cpu.critical,
+#memory.critical,
+#battery.critical {
+    color: @red;
+    font-weight: bold;
+}
+
+#temperature.critical { color: @red; font-weight: bold; }
+
+#battery.charging,
+#battery.plugged { color: @yellow; }
+
+#network.disconnected,
+#pulseaudio.muted { color: @fg-dim; }
+
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }

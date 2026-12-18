@@ -1,0 +1,131 @@
+{
+    // ───────────── Общее ─────────────
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+    "margin-top": 0,
+    "reload_style_on_change": true,
+    // "output": "HDMI-A-1",   // раскомментируйте, чтобы бар был только на внешнем мониторе
+
+    // ───────────── Раскладка модулей ─────────────
+    "modules-left":   ["ext/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right":  [
+        // "cpu",
+        // "memory",
+        // "temperature",
+        // "backlight",
+        "pulseaudio",
+        "bluetooth",
+        "network",
+        // "battery",
+        "tray"
+    ],
+
+    // ───────────── Левая часть ─────────────
+    "ext/workspaces": {
+        "format": "{name}",
+        "sort-by-number": true,
+        "all-outputs": false,
+        "on-click": "activate"
+    },
+
+    // ───────────── Центр ─────────────
+    "clock": {
+        "interval": 30,
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a, %d %b  %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "",
+            "format": {
+                "months":   "<span color='#E6C384'><b>{}</b></span>",
+                "days":     "<span color='#DCD7BA'>{}</span>",
+                "weekdays": "<span color='#727169'>{}</span>",
+                "today":    "<span color='#7E9CD8'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+
+    // ───────────── Правая часть: система ─────────────
+    "cpu": {
+        "interval": 3,
+        "format": "\uf2db {usage}%",
+        "states": { "warning": 70, "critical": 90 },
+        "on-click": "foot -e htop",
+        "tooltip": false
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "\uf538 {percentage}%",
+        "states": { "warning": 75, "critical": 90 },
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB"
+    },
+
+    "temperature": {
+        "interval": 5,
+        // Если показывает не тот датчик, найдите нужный и раскомментируйте:
+        //   for i in /sys/class/hwmon/hwmon*/temp*_input; do echo "$i: $(cat $i)"; done
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 85,
+        "format": "{icon} {temperatureC}°",
+        "format-critical": "\uf2c7 {temperatureC}°",
+        "format-icons": ["\uf2cb", "\uf2c9", "\uf2c7"],
+        "tooltip": false
+    },
+
+    // ───────────── Правая часть: устройства ─────────────
+    "backlight": {
+        "format": "\uf185 {percent}%",
+        "scroll-step": 5,
+        "tooltip": false
+    },
+
+    "bluetooth": {
+      "format": "",
+      "format-disabled": "",
+      "format-connected": "󰂱 {num_connections}",
+      "format-connected-battery": "󰂱 {device_battery_percentage}%",
+      "tooltip-format": "{controller_alias}\t{controller_address}",
+      "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+      "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf6a9 mute",
+        "format-icons": { "default": ["\uf026", "\uf027", "\uf028 "] },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "tooltip": false
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "\uf1eb  {signalStrength}%",
+        "format-ethernet": "\uf0e8",
+        "format-disconnected": "\uf1eb off",
+        "tooltip-format-wifi": "{essid}\n{ifname}: {ipaddr}",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}",
+        "on-click": "foot -e nmtui"
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": { "warning": 25, "critical": 10 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "{timeTo}"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    }
+}
